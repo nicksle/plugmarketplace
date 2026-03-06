@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plug Marketplace - Product Outline</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F5F3EF; font-family: 'Syne', sans-serif; padding: 48px 56px; min-height: 100vh; color: #0A0A0B; }
+
+    /* Header */
+    .page-header { margin-bottom: 48px; }
+    .page-header h1 { font-family: 'Instrument Serif', serif; font-size: 42px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+    .page-header h1 em { font-style: italic; }
+    .page-header .tagline { font-size: 14px; color: #999; margin-top: 8px; }
+    .page-header .meta { display: flex; gap: 16px; margin-top: 16px; }
+    .page-header .meta-item { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 10px; background: #fff; border-radius: 6px; border: 1px solid #EAE7E1; }
+
+    /* Sections */
+    .section { margin-bottom: 40px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .section-number { width: 28px; height: 28px; background: #0A0A0B; color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .section-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+
+    /* Cards */
+    .card { background: #fff; border-radius: 16px; border: 1px solid #EAE7E1; padding: 24px; margin-bottom: 16px; }
+    .card-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .card-text { font-size: 12px; color: #666; line-height: 1.6; }
+    .card-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin-bottom: 10px; }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+
+    /* Tags */
+    .tag { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; margin-right: 6px; margin-bottom: 6px; }
+    .tag-blue { background: #E8EEFF; color: #2D4DB5; }
+    .tag-green { background: #EDFBF0; color: #1A7F3C; }
+    .tag-yellow { background: #FFF8E6; color: #92660A; }
+    .tag-red { background: #FFF0EC; color: #C4340A; }
+    .tag-dark { background: #0A0A0B; color: #fff; }
+
+    /* Color swatches */
+    .swatch-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .swatch { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 10px; border: 1px solid #EAE7E1; padding: 10px 14px; min-width: 180px; }
+    .swatch-color { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.06); }
+    .swatch-name { font-size: 12px; font-weight: 600; }
+    .swatch-value { font-size: 10px; color: #aaa; font-family: monospace; }
+
+    /* Typography samples */
+    .type-sample { background: #fff; border-radius: 12px; border: 1px solid #EAE7E1; padding: 20px; }
+    .type-sample .preview { margin-bottom: 8px; }
+    .type-sample .spec { font-size: 10px; color: #aaa; }
+
+    /* Component nodes (reused from architecture) */
+    .node { border-radius: 12px; padding: 14px 20px; text-align: center; min-width: 140px; border: 1px solid rgba(0,0,0,0.08); }
+    .node-name { font-size: 13px; font-weight: 700; }
+    .node-detail { font-size: 10px; color: #888; margin-top: 3px; }
+    .props-tag { display: inline-block; background: #F0EDE8; border-radius: 4px; padding: 2px 6px; font-size: 9px; color: #888; margin-top: 4px; }
+
+    .entry { background: #E8EEFF; border-color: #B8C8FF; }
+    .entry .node-name { color: #2D4DB5; }
+    .root { background: #E8FF47; border-color: #C8E030; }
+    .sidebar-node { background: #fff; border-color: #EAE7E1; }
+    .content-node { background: #FAF9F7; border-color: #EAE7E1; }
+    .dark-node { background: #0A0A0B; border-color: #333; }
+    .dark-node .node-name { color: #fff; }
+    .dark-node .node-detail { color: rgba(255,255,255,0.5); }
+    .dark-node .props-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); }
+
+    .row-flow { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .h-arrow { width: 32px; height: 1px; background: #ddd; position: relative; }
+    .h-arrow::after { content: ''; position: absolute; right: 0; top: -4px; border: 4px solid transparent; border-left: 6px solid #ddd; }
+
+    .layout { display: flex; gap: 24px; }
+    .component-group { display: flex; flex-direction: column; gap: 10px; }
+    .component-group .indent { padding-left: 20px; border-left: 2px solid #E0DDD8; display: flex; flex-direction: column; gap: 8px; }
+
+    /* Divider */
+    .divider { height: 1px; background: #EAE7E1; margin: 40px 0; }
+
+    /* CSS class catalog */
+    .class-card { background: #fff; border-radius: 10px; border: 1px solid #EAE7E1; padding: 14px 16px; }
+    .class-name { font-size: 12px; font-weight: 700; font-family: monospace; color: #2D4DB5; }
+    .class-desc { font-size: 11px; color: #888; margin-top: 4px; }
+    .class-preview { margin-top: 10px; padding: 10px; background: #FAF9F7; border-radius: 8px; }
+
+    /* List */
+    .feature-list { list-style: none; }
+    .feature-list li { font-size: 12px; color: #555; padding: 8px 0; border-bottom: 1px solid #F0EDE8; display: flex; align-items: flex-start; gap: 10px; }
+    .feature-list li:last-child { border-bottom: none; }
+    .feature-bullet { width: 6px; height: 6px; border-radius: 50%; background: #E8FF47; flex-shrink: 0; margin-top: 5px; }
+
+    /* Spacing */
+    .mb-8 { margin-bottom: 8px; }
+    .mb-16 { margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <div class="page-header">
+    <h1>The Plug <em>Marketplace</em></h1>
+    <p class="tagline">Advertiser dashboard for managing influencer marketing campaigns on The Plug platform</p>
+    <div class="meta">
+      <span class="meta-item">React 19.2</span>
+      <span class="meta-item">Vite 7.3</span>
+      <span class="meta-item">Single-page dashboard</span>
+      <span class="meta-item">v0.0.0</span>
+    </div>
+  </div>
+
+  <!-- ========== 1. PRODUCT OVERVIEW ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title">Product Overview</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">What it is</div>
+        <div class="card-text">
+          The Plug Advertiser Dashboard — a web dashboard for advertisers (mobile app companies and DTC brands) to manage their influencer marketing on The Plug platform. This is the companion to The Plug's creator-facing iOS app, giving advertisers visibility and control over their campaigns, challenges, and offers.
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Target User</div>
+        <div class="card-text">
+          Advertisers — mobile app companies and DTC brands who want influencers/creators to promote their products. These are not the creators themselves (creators use The Plug iOS app). The primary user is a growth or marketing manager who needs to launch campaigns, track performance, and manage creator engagements.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">The Plug Ecosystem</div>
+      <div class="card-text" style="margin-bottom: 12px;">
+        The Plug is an influencer ads platform. The main product is a self-service <strong>iOS app for creators/influencers</strong> — creators browse available campaigns and either use advertiser-provided pre-made media + tracking links, or create their own content. This <strong>Advertiser Dashboard</strong> is the other side of the marketplace: advertisers set up campaigns, provide creative assets and links, and track performance (ROAS, reach, spend) across their creator network.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Core Flows</div>
+      <div class="grid-3" style="margin-top: 4px;">
+        <div>
+          <div class="card-title">Campaign Management</div>
+          <div class="card-text">View and manage active campaigns, track status (Live / Review / Draft), monitor ROAS, reach, and spend per campaign.</div>
+        </div>
+        <div>
+          <div class="card-title">Challenges</div>
+          <div class="card-text">Advertiser-created challenges for creators. Feature to be defined — will allow advertisers to set up specific promotional challenges.</div>
+        </div>
+        <div>
+          <div class="card-title">Offers</div>
+          <div class="card-text">Advertiser-created offers for creators. Feature to be defined — will allow advertisers to create and manage offers for the creator marketplace.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Key Metrics (Dashboard Stats)</div>
+      <div class="grid-4">
+        <div>
+          <div style="font-family: 'Instrument Serif', serif; font-size: 24px; letter-spacing: -0.02em;">$84,320</div>
+          <div style="font-size: 11px; color: #999; margin-top: 2px;">Total Spend</div>
+          <span class="tag tag-green" style="margin-top: 6px;">+12.4%</span>
+        </div>
+        <div>
+          <div style="font-family: 'Instrument Serif', serif; font-size: 24px; letter-spacing: -0.02em;">14</div>
+          <div style="font-size: 11px; color: #999; margin-top: 2px;">Active Campaigns</div>
+          <span class="tag tag-green" style="margin-top: 6px;">+3</span>
+        </div>
+        <div>
+          <div style="font-family: 'Instrument Serif', serif; font-size: 24px; letter-spacing: -0.02em;">138</div>
+          <div style="font-size: 11px; color: #999; margin-top: 2px;">Creators Engaged</div>
+          <span class="tag tag-green" style="margin-top: 6px;">+22</span>
+        </div>
+        <div>
+          <div style="font-family: 'Instrument Serif', serif; font-size: 24px; letter-spacing: -0.02em;">4.2x</div>
+          <div style="font-size: 11px; color: #999; margin-top: 2px;">Avg. ROAS</div>
+          <span class="tag tag-red" style="margin-top: 6px;">-0.3x</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ========== 2. COMPONENT ARCHITECTURE ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title">Component Architecture</div>
+    </div>
+
+    <!-- Entry flow -->
+    <div class="row-flow">
+      <div class="node entry">
+        <div class="node-name">main.jsx</div>
+        <div class="node-detail">ReactDOM entry</div>
+      </div>
+      <div class="h-arrow"></div>
+      <div class="node entry">
+        <div class="node-name">App</div>
+        <div class="node-detail">src/App.jsx</div>
+      </div>
+      <div class="h-arrow"></div>
+      <div class="node root">
+        <div class="node-name">PlugDashboard</div>
+        <div class="node-detail">src/PlugMarketplace.jsx</div>
+        <div style="font-size: 10px; color: #555; margin-top: 6px; font-style: italic;">state: activeNav | data: NAV, STATS, CAMPAIGNS, CREATORS</div>
+      </div>
+    </div>
+
+    <!-- Main layout -->
+    <div class="layout">
+      <div class="card" style="width: 220px; flex-shrink: 0;">
+        <div class="card-label">Sidebar Area</div>
+        <div class="component-group">
+          <div class="node sidebar-node"><div class="node-name">Sidebar</div><div class="props-tag">nav, activeNav, onNavChange</div></div>
+          <div class="indent">
+            <div class="node sidebar-node"><div class="node-name">Logo</div><div class="node-detail">Brand icon + title</div></div>
+            <div class="node sidebar-node"><div class="node-name">NavItem</div><div class="node-detail">x4 top-level + 1 collapsible Tools group (3 sub-items)</div><div class="props-tag">icon, label, active, onClick</div></div>
+            <div class="node sidebar-node"><div class="node-name">BrandProfile</div><div class="node-detail">User card</div><div class="props-tag">initials, name, plan</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="flex: 1;">
+        <div class="card-label">Main Content</div>
+        <div class="component-group" style="gap: 14px;">
+          <div class="node content-node"><div class="node-name">Header</div><div class="node-detail">Page title + action buttons</div><div class="props-tag">title, subtitle</div></div>
+          <div class="node content-node"><div class="node-name">StatCard</div><div class="node-detail">x4 metric cards</div><div class="props-tag">label, value, delta, up</div></div>
+          <div class="node content-node"><div class="node-name">CampaignsTable</div><div class="node-detail">Campaign list</div><div class="props-tag">campaigns</div></div>
+          <div class="indent" style="margin-left: 20px; border-left: 2px solid #E0DDD8; padding-left: 16px;">
+            <div class="node content-node"><div class="node-name">CampaignRow</div><div class="node-detail">x5 rows</div><div class="props-tag">campaign</div></div>
+          </div>
+          <div style="display: flex; gap: 16px; margin-top: 4px;">
+            <div style="flex: 1;">
+              <div class="node content-node"><div class="node-name">CreatorRoster</div><div class="node-detail">Creator grid</div><div class="props-tag">creators</div></div>
+              <div class="indent" style="margin-top: 10px; margin-left: 20px; border-left: 2px solid #E0DDD8; padding-left: 16px;">
+                <div class="node content-node"><div class="node-name">CreatorCard</div><div class="node-detail">x4 cards</div><div class="props-tag">creator, index</div></div>
+              </div>
+            </div>
+            <div style="width: 200px;">
+              <div class="node dark-node"><div class="node-name">SpendBreakdown</div><div class="node-detail">Dark spend chart</div><div class="props-tag">total, budgetLeft</div></div>
+              <div class="indent" style="margin-top: 10px; margin-left: 20px; border-left: 2px solid #333; padding-left: 16px;">
+                <div class="node dark-node"><div class="node-name">SpendItem</div><div class="node-detail">x4 progress bars</div><div class="props-tag">label, pct, amount, color</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ========== 3. DESIGN SYSTEM ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title">Design System</div>
+    </div>
+
+    <!-- Colors -->
+    <div class="card">
+      <div class="card-label">Color Palette</div>
+      <div class="swatch-row" style="margin-bottom: 12px;">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #0A0A0B;"></div>
+          <div><div class="swatch-name">Primary</div><div class="swatch-value">#0A0A0B</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #E8FF47;"></div>
+          <div><div class="swatch-name">Accent</div><div class="swatch-value">#E8FF47</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #F5F3EF;"></div>
+          <div><div class="swatch-name">Background</div><div class="swatch-value">#F5F3EF</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #FFFFFF;"></div>
+          <div><div class="swatch-name">Surface</div><div class="swatch-value">#FFFFFF</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #EAE7E1;"></div>
+          <div><div class="swatch-name">Border</div><div class="swatch-value">#EAE7E1</div></div>
+        </div>
+      </div>
+      <div class="swatch-row">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #1A7F3C;"></div>
+          <div><div class="swatch-name">Positive</div><div class="swatch-value">#1A7F3C</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #C4340A;"></div>
+          <div><div class="swatch-name">Negative</div><div class="swatch-value">#C4340A</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #92660A;"></div>
+          <div><div class="swatch-name">Warning</div><div class="swatch-value">#92660A</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #999999;"></div>
+          <div><div class="swatch-name">Muted</div><div class="swatch-value">#999</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #FAF9F7;"></div>
+          <div><div class="swatch-name">Hover / Zebra</div><div class="swatch-value">#FAF9F7</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <div class="card">
+      <div class="card-label">Typography</div>
+      <div class="grid-2">
+        <div class="type-sample">
+          <div class="preview" style="font-family: 'Instrument Serif', serif; font-size: 34px; letter-spacing: -0.02em; line-height: 1.1;">Good morning, <em>Nike.</em></div>
+          <div class="spec">Instrument Serif | 34px | Display headings, large numbers</div>
+        </div>
+        <div class="type-sample">
+          <div class="preview">
+            <div style="font-size: 16px; font-weight: 800; margin-bottom: 4px;">The Plug</div>
+            <div style="font-size: 15px; font-weight: 700; margin-bottom: 4px;">Section Title</div>
+            <div style="font-size: 13px; font-weight: 600; margin-bottom: 4px;">Body Bold</div>
+            <div style="font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #555;">Body Regular</div>
+            <div style="font-size: 11px; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em;">Label</div>
+          </div>
+          <div class="spec">Syne 400-800 | UI text, labels, buttons, navigation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status badges -->
+    <div class="card">
+      <div class="card-label">Status Badges</div>
+      <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px;">
+        <span class="tag tag-green">Live</span>
+        <span class="tag tag-yellow">Review</span>
+        <span class="tag" style="background: #F2F2F2; color: #777;">Draft</span>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <span class="tag tag-red">Top Tier</span>
+        <span class="tag tag-blue">Mid Tier</span>
+        <span class="tag tag-green">+12.4%</span>
+        <span class="tag tag-red">-0.3x</span>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="card">
+      <div class="card-label">Buttons</div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <button style="background: #0A0A0B; color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Syne', sans-serif;">+ New Campaign</button>
+        <button style="background: transparent; color: #888; border: 1px solid #E0DDD8; border-radius: 8px; padding: 9px 18px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: 'Syne', sans-serif;">Export</button>
+        <button style="background: transparent; color: #888; border: 1px solid #E0DDD8; border-radius: 8px; padding: 7px 14px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'Syne', sans-serif;">View all</button>
+      </div>
+    </div>
+
+    <!-- Spacing & Radius -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-label">Border Radius</div>
+        <div style="display: flex; gap: 16px; align-items: flex-end;">
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; background: #E8EEFF; border-radius: 6px; border: 1px solid #B8C8FF; margin-bottom: 6px;"></div>
+            <div style="font-size: 10px; color: #aaa;">6px</div>
+            <div style="font-size: 9px; color: #ccc;">Icons</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; background: #E8EEFF; border-radius: 8px; border: 1px solid #B8C8FF; margin-bottom: 6px;"></div>
+            <div style="font-size: 10px; color: #aaa;">8px</div>
+            <div style="font-size: 9px; color: #ccc;">Buttons, Nav</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; background: #E8EEFF; border-radius: 14px; border: 1px solid #B8C8FF; margin-bottom: 6px;"></div>
+            <div style="font-size: 10px; color: #aaa;">14px</div>
+            <div style="font-size: 9px; color: #ccc;">Stat cards</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; background: #E8EEFF; border-radius: 16px; border: 1px solid #B8C8FF; margin-bottom: 6px;"></div>
+            <div style="font-size: 10px; color: #aaa;">16px</div>
+            <div style="font-size: 9px; color: #ccc;">Panels</div>
+          </div>
+          <div style="text-align: center;">
+            <div style="width: 48px; height: 48px; background: #E8EEFF; border-radius: 99px; border: 1px solid #B8C8FF; margin-bottom: 6px;"></div>
+            <div style="font-size: 10px; color: #aaa;">99px</div>
+            <div style="font-size: 9px; color: #ccc;">Badges, Avatars</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Spacing Scale</div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 8px; height: 12px; background: #E8FF47; border-radius: 2px;"></div>
+            <span style="font-size: 11px; color: #555; width: 36px;">8px</span>
+            <span style="font-size: 10px; color: #aaa;">Inner element gaps</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 14px; height: 12px; background: #E8FF47; border-radius: 2px;"></div>
+            <span style="font-size: 11px; color: #555; width: 36px;">14px</span>
+            <span style="font-size: 10px; color: #aaa;">Card gaps, stat row</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 20px; height: 12px; background: #E8FF47; border-radius: 2px;"></div>
+            <span style="font-size: 11px; color: #555; width: 36px;">20px</span>
+            <span style="font-size: 10px; color: #aaa;">Card padding, content gaps</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 32px; height: 12px; background: #E8FF47; border-radius: 2px;"></div>
+            <span style="font-size: 11px; color: #555; width: 36px;">32px</span>
+            <span style="font-size: 10px; color: #aaa;">Section margins, page padding</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ========== 4. LAYOUT SYSTEM ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title">Layout System</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Page Structure</div>
+      <div style="display: flex; gap: 12px; height: 280px;">
+        <!-- Sidebar mock -->
+        <div style="width: 100px; background: #fff; border-radius: 12px; border: 1px solid #EAE7E1; padding: 12px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="width: 20px; height: 20px; background: #E8FF47; border-radius: 4px; margin-bottom: 16px;"></div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div style="height: 6px; background: #0A0A0B; border-radius: 3px;"></div>
+              <div style="height: 6px; background: #F0EDE8; border-radius: 3px;"></div>
+              <div style="height: 6px; background: #F0EDE8; border-radius: 3px;"></div>
+              <div style="height: 6px; background: #F0EDE8; border-radius: 3px;"></div>
+              <div style="height: 6px; background: #F0EDE8; border-radius: 3px;"></div>
+              <div style="height: 6px; background: #F0EDE8; border-radius: 3px;"></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <div style="width: 16px; height: 16px; background: #E8FF47; border-radius: 50%;"></div>
+            <div style="height: 5px; flex: 1; background: #F0EDE8; border-radius: 3px;"></div>
+          </div>
+        </div>
+        <!-- Main content mock -->
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+            <div style="height: 14px; width: 160px; background: #E0DDD8; border-radius: 4px;"></div>
+            <div style="display: flex; gap: 6px;">
+              <div style="height: 20px; width: 50px; background: #F0EDE8; border-radius: 4px;"></div>
+              <div style="height: 20px; width: 70px; background: #0A0A0B; border-radius: 4px;"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <div style="flex: 1; height: 48px; background: #fff; border-radius: 8px; border: 1px solid #EAE7E1;"></div>
+            <div style="flex: 1; height: 48px; background: #fff; border-radius: 8px; border: 1px solid #EAE7E1;"></div>
+            <div style="flex: 1; height: 48px; background: #fff; border-radius: 8px; border: 1px solid #EAE7E1;"></div>
+            <div style="flex: 1; height: 48px; background: #fff; border-radius: 8px; border: 1px solid #EAE7E1;"></div>
+          </div>
+          <div style="flex: 1; background: #fff; border-radius: 10px; border: 1px solid #EAE7E1;"></div>
+          <div style="display: flex; gap: 8px; flex: 1;">
+            <div style="flex: 1; background: #fff; border-radius: 10px; border: 1px solid #EAE7E1;"></div>
+            <div style="width: 120px; background: #0A0A0B; border-radius: 10px;"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 16px; margin-top: 12px; font-size: 10px; color: #aaa;">
+        <span>Sidebar: 220px fixed</span>
+        <span>Content: flex: 1, padding 32px 36px</span>
+        <span>Bottom grid: 1fr + 340px</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ========== 5. CHALLENGES ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div class="section-title">Challenges</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">To be defined</div>
+      <div class="card-text">
+        Challenges are advertiser-created promotional activities for creators on The Plug platform. Advertisers will be able to define specific challenges — such as content creation prompts, performance milestones, or creative briefs — that creators can opt into via the iOS app. This section will be fleshed out as the feature requirements are finalized.
+      </div>
+      <div style="margin-top: 12px;">
+        <span class="tag tag-yellow">Upcoming</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ========== 6. OFFERS ========== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <div class="section-title">Offers</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">To be defined</div>
+      <div class="card-text">
+        Offers are advertiser-created deals or incentives for creators on The Plug platform. Advertisers will be able to set up offers — such as flat-rate payouts, commission structures, or product gifting — that creators can browse and accept through the iOS app. This section will be fleshed out as the feature requirements are finalized.
+      </div>
+      <div style="margin-top: 12px;">
+        <span class="tag tag-yellow">Upcoming</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
